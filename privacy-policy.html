@@ -96,6 +96,7 @@
       <h2>ProPhoto credits and Google Play</h2>
       <p>You buy a one-time credit pack in the app. Google Play processes the payment. This app has no subscription.</p>
       <p>The backend stores a random account token (as a hash), a credit balance, and the Play purchase token so the same purchase cannot be credited twice. A failed generation returns the credit.</p>
+      <p>When you buy a credit pack, the app sends a random id of your credit account to Google Play with the purchase (as the obfuscated account id), so Google Play's notifications can be matched to the right account. The server also returns that account id to the app when the app reads its balance.</p>
       <p>When a headshot is made as a background job, the finished headshot is kept on the server for at most 15 minutes after it is finished, so the app can download it if you leave the app. It is deleted when the app has downloaded it (after a short grace of 2 minutes) or when the 15 minutes end, whichever comes first. After the image is deleted, a record of the job without the image stays for up to 24 hours.</p>
 
       <h2>Your credit account</h2>
